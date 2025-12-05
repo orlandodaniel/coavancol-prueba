@@ -1,0 +1,32 @@
+Prospecto
+Expediente en Construcción
+Pendiente Jurídico
+Cartera Activa
+Pendiente Cierre de Crédito
+Pendiente Firma y Litivo
+Pendiente Revisión Abogado
+Pendiente Generar Crédito
+Desembolsado/Finalizado
+
+
+// Estados del Pipeline
+export type PipelineStatus = 
+  | "Prospecto" 
+  | "Expediente en Construcción" 
+  | "Pendiente Jurídico" 
+  | "Cartera Activa" 
+  | "Pendiente Cierre de Crédito"
+  | "Pendiente Firma y Litivo"
+  | "Pendiente Revisión Abogado"
+  | "Pendiente Generar Crédito"
+  | "Desembolsado/Finalizado";
+
+// Interface para un Asociado
+
+export interface Asociado {
+  id: string; // ID único del asociado
+  Nombre: string;
+  Identificación: string;
+  estado_pipeline: PipelineStatus
+  aporte_49900_pagado?: boolean; 
+}
