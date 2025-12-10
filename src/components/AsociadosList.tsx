@@ -85,17 +85,22 @@ const AsociadosList: React.FC = () => {
     }
   };
 
-  const filteredAsociados = useMemo(() => {
-    if (selectedStatus === "Todos") {
-      // Si se selecciona "Todos" mostrar la lista completa
-      return asociados;
+  const [isSorted, setIsSorted] = useState(false);
+
+  const displayedAsociados = useMemo(() => {
+    let list = asociados;
+
+    if (selectedStatus !== "Todos") {
+      list = list.filter((asociado) => asociado.estado_pipeline === selectedStatus);
     }
 
-    // Filtrar los asociados por el estado_pipeline
-    return asociados.filter(
-      (asociado) => asociado.estado_pipeline === selectedStatus
-    );
-  }, [asociados, selectedStatus]);
+    if (isSorted) {
+      // No mutamos el array original
+      return [...list].sort((a, b) => a.Nombre.localeCompare(b.Nombre));
+    }
+
+    return list;
+  }, [asociados, selectedStatus, isSorted]);
 
 
 
@@ -135,9 +140,12 @@ const AsociadosList: React.FC = () => {
             </option>
           ))}
         </select>
+        <button onClick={() => setIsSorted((v) => !v)}>
+          {isSorted ? 'Desordenar' : 'Ordenar'}
+        </button>
       </div>
 
-      <p>Mostrando {filteredAsociados.length} asociados (Orden alfabético).</p>
+      <p>Mostrando {displayedAsociados.length} asociados {isSorted ? '(Orden alfabético)' : ''}.</p>
 
       <table border={1}>
         <thead>
@@ -149,7 +157,7 @@ const AsociadosList: React.FC = () => {
           </tr>
         </thead>
         <tbody>
-          {filteredAsociados.map((asociado) => (
+          {displayedAsociados.map((asociado) => (
             <tr key={asociado.id}>
               <td>{asociado.Nombre}</td>
               <td>{asociado.Identificación}</td>

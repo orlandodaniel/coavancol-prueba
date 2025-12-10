@@ -28,10 +28,10 @@ export const useAsociados = (): AsociadosState => {
         const result: Asociado[] = await response.json();
         
         // Ordenar alfabéticamente por nombre
-        const sortedData = result.sort((a, b) => a.Nombre.localeCompare(b.Nombre));
+        // const sortedData = result.sort((a, b) => a.Nombre.localeCompare(b.Nombre));
 
         setState({
-          data: sortedData,
+          data: result,
           loading: false,
           error: null,
         });
